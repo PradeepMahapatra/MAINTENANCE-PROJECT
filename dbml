@@ -1,0 +1,49 @@
+
+// Use DBML to define your database structure
+// Docs: https://dbml.dbdiagram.io/docs
+Table User {
+  user_id bigint [primary key]
+  name varchar
+  role enum
+  email varchar [unique]
+  phone varchar [unique]
+  password varchar 
+  email_verified boolean
+  phone_verified boolean
+  created_at timestamp
+  updated_at timestamp
+}
+Table Client{
+  user_id bigint [primary key]
+  company_name varchar
+  company_address text 
+  approval_status enum
+}
+Table Technician{
+  user_id bigint [primary key]
+  experience int
+  skills text
+  approval_status enum
+}
+Table Category{
+  category_id bigserial [primary key]
+  category_name text
+}
+Table Job{
+job_id bigserial [primary key]
+client_user_id bigint
+technician_user_id bigint [null]
+category_id bigint
+title varchar(200)
+description text
+address text
+priority enum
+status enum 
+created_at timestamp
+updated_at timestamp
+}
+Ref: Client.user_id > User.user_id
+Ref: Technician.user_id > User.user_id
+Ref: Job.client_user_id > Client.user_id
+Ref: Job.technician_user_id  > Technician.user_id
+Ref: Job.category_id > Category.category_id
