@@ -5,7 +5,7 @@ This folder contains the database design and documentation for the **Maintenance
 ## Contents
 
 * **dbml** – Source file for the database schema written in DBML.
-* **er-diagram.png** – Visual Entity Relationship (ER) diagram generated from the DBML schema.
+* **ER DIAGRAM.png** – Visual Entity Relationship (ER) diagram generated from the DBML schema.
 
 ## Overview
 
